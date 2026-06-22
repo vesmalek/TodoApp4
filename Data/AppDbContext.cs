@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using TodoApp4.Models;
 
 namespace TodoApp4.Data;
 
@@ -8,4 +9,6 @@ public class AppDbContext : DbContext
     {
         
     }
+
+    public DbSet<TodoItem> TodoItems { get; set; }
 }
