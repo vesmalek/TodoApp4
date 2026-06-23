@@ -1,0 +1,54 @@
+@page "/todo/list"
+@using Microsoft.EntityFrameworkCore
+@using TodoApp4.Data
+@using TodoApp4.Models
+@inject AppDbContext DbContext
+
+<h3>All TODOs</h3>
+
+@if (todos.Count is 0)
+{
+    <p>No todos to show!</p>
+}
+else
+{
+    <table>
+        <thead>
+        <tr>
+            <th>Id</th>
+            <th>Title</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var todo in todos)
+        {
+            <tr>
+                <td>@todo.Id</td>
+                <td>@todo.Title</td>
+                <td>
+                    <button type="button" onclick="() => HandleDelete(todo.Id)">Delete</button>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    
+    <a href="/todo/create">Create TODO</a>
+    
+}
+
+@code {
+    private List<TodoItem> todos = new();
+    
+    protected override async Task OnInitializedAsync()
+    {
+        todos = await DbContext.TodoItems.ToListAsync();
+    }
+
+    private async Task HandleDelete(int id)
+    {
+        var todoItem = await DbContext.TodoItems.FirstOrDefaultAsync(t => t.Id == id);
+        
+    }
+}
